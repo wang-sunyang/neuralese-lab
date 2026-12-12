@@ -23,6 +23,28 @@ The dialect isolation experiment is the most striking: two populations evolved i
 
 ---
 
+## Extended Experiments (New)
+
+Four deeper modules probe additional claims from Microsoft's warning:
+
+| Experiment | Question | Key Result |
+|------------|----------|------------|
+| **Adversarial Monitoring** | Do agents hide information from an observer? | Monitor decodability falls to chance (11.7% vs 12.5% random); information leakage ≈ 0.009 nats — **agents learn to conceal sensitive attributes while completing the task** |
+| **Compositionality Enforcement** | Can an emergent code evolve into a real language? | Disentanglement pressure reduces the generalization gap by 15% (63.8% → 48.7%) |
+| **Multi-Agent Scaling** | Do dialect communities form in a large network? | Modularity 0.5, 2 communities, within-tribe 79.6% vs cross-tribe 12.1% — **clear tribal structure** |
+| **Causal Interpretability** | Can we reverse-engineer neuralese grammar? | Symbol ablation + forced intervention + linear/nonlinear probes reveal which attributes each symbol causally encodes |
+
+Run all four with:
+```bash
+OMP_NUM_THREADS=1 python experiments/run_all_extended.py
+OMP_NUM_THREADS=1 python experiments/summarize.py   # generates 扩展实验报告.md
+```
+> Note: set `OMP_NUM_THREADS=1` — PyTorch's multi-threading is counterproductive on small CPU-only workloads.
+
+See [Extended Report](扩展实验报告.md) for full details.
+
+---
+
 ## Research Questions
 
 1. **Protocol emergence** — Given only a scalar success reward, can two agents invent an effective communication protocol from zero?
@@ -71,7 +93,8 @@ The dialect isolation experiment is the most striking: two populations evolved i
 ```bash
 cd neuralese-lab
 pip install -r requirements.txt
-python experiments/run_full.py
+OMP_NUM_THREADS=1 python experiments/run_full.py         # baseline experiments
+OMP_NUM_THREADS=1 python experiments/run_all_extended.py # four extended experiments
 ```
 
 Results are written to `outputs/`:
@@ -90,16 +113,27 @@ Results are written to `outputs/`:
 ```
 neuralese-lab/
 ├── neuralese/
-│   ├── game.py       # Referential Game environment
-│   ├── agents.py     # Sender / Receiver + Gumbel-Softmax
-│   ├── train.py      # Training loop and evaluation
-│   └── analysis.py   # Neuralese analysis toolkit
+│   ├── game.py           # Referential Game environment
+│   ├── agents.py         # Sender / Receiver + Gumbel-Softmax
+│   ├── train.py          # Training loop and evaluation
+│   ├── analysis.py       # Neuralese analysis toolkit
+│   ├── adversary.py      # Adversarial monitoring experiment
+│   ├── compositional.py  # Compositionality enforcement experiment
+│   ├── scale.py          # Multi-agent scaling experiment
+│   └── causal.py         # Causal interpretability experiment
 ├── experiments/
-│   └── run_full.py   # Full experiment pipeline
+│   ├── run_full.py           # Baseline experiment pipeline
+│   ├── run_adversarial.py    # Experiment ①
+│   ├── run_compositional.py  # Experiment ②
+│   ├── run_scale.py          # Experiment ③
+│   ├── run_causal.py         # Experiment ④
+│   ├── run_all_extended.py   # Run all four
+│   └── summarize.py          # Generate combined report
 ├── outputs/          # Experiment results and figures
 ├── README.md         # This file (English)
 ├── README_CN.md      # Chinese documentation
-└── 实验报告.md        # Full technical report (Chinese)
+├── 实验报告.md        # Baseline technical report (Chinese)
+└── 扩展实验报告.md    # Extended experiments report (Chinese)
 ```
 
 ---
