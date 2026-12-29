@@ -1,0 +1,21 @@
+# .mailmap — 署名归并映射
+#
+# 目的：把历史上碎片化的本人身份写法，在展示层统一归并为权威身份。
+# 权威身份见 仓库作者说明：Wang Sunyang <223229607+wang-sunyang@users.noreply.github.com>
+#
+# 本文件只影响 git log / git shortlog / 贡献者统计的显示结果，
+# 不改写任何历史提交的作者字段，不产生新的 SHA。
+# 自行校验：git log --use-mailmap --format='%an <%ae>' | sort -u
+#
+# 本仓共 2 条提交，历史身份 1 种，全部归属同一人（无第三方混入）。
+# 维护：新增身份时同步更新本文件与作者说明，两者必须一致。
+
+# ===== 权威身份（以下全部归并到这一行）=====
+Wang Sunyang <223229607+wang-sunyang@users.noreply.github.com> <223229607+wang-sunyang@users.noreply.github.com>
+
+# ----- 本人的历史写法（1 种）-----
+# 2 条
+Wang Sunyang <223229607+wang-sunyang@users.noreply.github.com> wang-sunyang <wang-sunyang@users.noreply.github.com>
+
+# 注意：以上历史写法均不得再用于新的提交。
+# 本文件不授权任何集体署名、化名署名或厂牌署名继续使用。
